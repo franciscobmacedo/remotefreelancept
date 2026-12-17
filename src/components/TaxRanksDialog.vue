@@ -59,10 +59,10 @@
                 <td class="py-1 text-center whitespace-nowrap">{{ asCurrency(item.min) }}</td>
                 <td class="py-1 text-center whitespace-nowrap">{{ asCurrency(item.max) }}</td>
                 <td class="py-1 text-center whitespace-nowrap">
-                  {{ asPercentage(item.normalTax) }}
+                  {{ asPercentage(item.normalTax, 2) }}
                 </td>
                 <td class="py-1 text-center whitespace-nowrap">
-                  {{ asPercentage(item.averageTax) }}
+                  {{ asPercentage(item.averageTax, 3) }}
                 </td>
               </tr>
             </tbody>

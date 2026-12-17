@@ -287,6 +287,24 @@ describe("Taxes Store", () => {
     );
   });
 
+  // One gross income per bracket, using the revised 2026 Article 68 rates.
+  it.each([
+    [8_000, 732],
+    [12_000, 1_117.74],
+    [20_000, 2_162.49],
+    [28_000, 3_496.14],
+    [36_000, 5_185.85],
+    [48_000, 8_204.02],
+    [60_000, 11_480.23],
+    [100_000, 24_836.69],
+    [120_000, 31_641.29],
+  ])("calculates 2026 IRS on €%i of annual income", (income, expectedIRS) => {
+    taxesStore.setCurrentTaxRankYear(2026);
+    taxesStore.setIncome(income);
+
+    expect(taxesStore.irsPay.year).toBeCloseTo(expectedIRS, 2);
+  });
+
   it("should calculate correctly the irs pay for NHR", () => {
     taxesStore.rnh = true;
 

@@ -15,8 +15,8 @@ export const asCurrency = (num: number, decimalPlaces = 0) => {
   return spacedNumber(num, decimalPlaces) + "€";
 };
 
-export const asPercentage = (num: number) => {
-  return round(num * 100).toString() + "%";
+export const asPercentage = (num: number | null, decimalPlaces = 0) => {
+  return num === null ? "-" : round(num * 100, decimalPlaces) + "%";
 };
 
 export const reverseCurrency = (num: string) => {
