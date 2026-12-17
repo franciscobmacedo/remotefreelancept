@@ -104,6 +104,14 @@ describe("pass expenses through url parameters", () => {
 });
 
 describe("pass currentTaxRankYear through url parameters", () => {
+  it("uses the revised 2026 rates in the IRS estimate and tax ranks table", () => {
+    cy.viewport(1280, 800);
+    cy.visit("/#/?income=48000&currentTaxRankYear=2026");
+    cy.contains("td", /^IRS$/).next().should("have.text", "8 204.02€");
+    cy.contains("td", "IRS estimation").find("a").click();
+    cy.contains("tr", "34.60%").should("contain", "24.732%");
+  });
+
   it("successfully uses currentTaxRankYear from url", () => {
     cy.visit("/#/?income=50000&currentTaxRankYear=2023"); // change URL to match your dev URL
     cy.get('[data-cy="tax-rank-years-dropdown"] input:first-of-type').should(
